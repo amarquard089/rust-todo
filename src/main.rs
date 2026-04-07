@@ -35,8 +35,18 @@ async fn main() {
         .merge(SwaggerUi::new("/swagger-ui").url("/api-docs/openapi.json", api.clone()))
         .merge(Redoc::with_url("/redoc", api.clone()));
 
-    let listener = tokio::net::TcpListener::bind("0.0.0.0:3000").await.unwrap();
-    axum::serve(listener, router.into_make_service()).await.unwrap();
+    let listener = match tokio::net::TcpListener::bind("0.0.0.0:3000").await {
+        Ok(listener) => listener,
+        Err(e) => {
+            tracing::error!("Failed to bind to address: {}", e);
+            return;
+        }
+    };
+
+    match axum::serve(listener, router.into_make_service()).await {
+        Ok(_) => (),
+        Err(e) => tracing::error!("Server error: {}", e),
+    }
 }
 
 

@@ -1,5 +1,6 @@
 use utoipa_axum::{router::OpenApiRouter, routes};
 use crate::HEALTH_TAG;
+use tracing::info;
 
 pub fn router() -> OpenApiRouter {
     OpenApiRouter::new()
@@ -17,6 +18,7 @@ pub fn router() -> OpenApiRouter {
     )
 )]
 async fn health() -> &'static str {
+    info!("Health check endpoint called.");
     "OK"
 }
 
@@ -30,5 +32,6 @@ async fn health() -> &'static str {
     )   
 )]
 async fn health_db() -> &'static str {
+    info!("Health check for database connection called.");
     "OK"
 }

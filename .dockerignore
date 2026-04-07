@@ -1,0 +1,14 @@
+target/
+.git/
+.env
+# Ignore Docker files
+dev.docker-compose.yml
+Dockerfile
+
+# Ignore IDE files
+.vscode/
+
+# Ignore Rust specific files
+**/*.rs.bk
+*.pdb
+**/mutants.out*/

@@ -8,7 +8,6 @@ services:
       - "3000:3000"
     volumes:
       - .:/app
-    command: cargo watch -x run
   db:
     image: postgres:15
     environment:
