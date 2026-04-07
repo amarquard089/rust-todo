@@ -30,7 +30,5 @@ async fn health() -> &'static str {
     )   
 )]
 async fn health_db() -> &'static str {
-    // Here you would implement your actual database health check logic.
-    // For demonstration purposes, we'll just return "OK".
     "OK"
 }
